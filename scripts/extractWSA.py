@@ -91,4 +91,8 @@ with zipfile.ZipFile(wsa_zip_path) as zip:
 with zipfile.ZipFile(zip_path) as zip:
     stat = Path(zip_path).stat()
     print(f"unzipping from {zip_path}", flush=True)
+    for member in zip.namelist():
+        member_path = (archdir / member).resolve()
+        if not str(member_path).startswith(str(archdir.resolve())):
+            raise Exception(f"Zip path traversal detected: {member}")
     zip.extractall(archdir)
